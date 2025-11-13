@@ -1,11 +1,13 @@
 package task_4;
 
-public class Rating <T extends Number>{
+public class Rating<T extends Number> {
     private final T value;
-    public Rating(T value){
+
+    public Rating(T value) {
         this.value = value;
     }
-    public T getValue(){
+
+    public T getValue() {
         return value;
     }
 }

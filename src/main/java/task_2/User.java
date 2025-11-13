@@ -5,18 +5,21 @@ public class User {
     private int age;
     private String email;
 
-    public User(String name, int age, String email){
+    public User(String name, int age, String email) {
         this.name = name;
         this.age = age;
         this.email = email;
     }
-    public String getName(){
+
+    public String getName() {
         return name;
     }
-    public int getAge(){
+
+    public int getAge() {
         return age;
     }
-    public String getEmail(){
+
+    public String getEmail() {
         return email;
     }
 

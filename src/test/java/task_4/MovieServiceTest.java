@@ -9,21 +9,23 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class MovieServiceTest {
     @Test
-    void testAddAverageRating(){
+    void testAddAverageRating() {
         MovieService<Integer> service = new MovieService<>();
         Movie movie = new Movie("Garden");
         service.addRating(movie, new Rating<>(9));
         service.addRating(movie, new Rating<>(7));
         assertEquals(8.0, service.getAverageRating(movie));
     }
+
     @Test
-    void testAddInvalidRating(){
+    void testAddInvalidRating() {
         MovieService<Integer> service = new MovieService<>();
         Movie movie = new Movie("Garden");
         assertThrows(IllegalArgumentException.class, () -> service.addRating(movie, new Rating<>(11)));
     }
+
     @Test
-    void testSortedMoviesByRating(){
+    void testSortedMoviesByRating() {
         MovieService<Double> service = new MovieService<>();
         Movie m1 = new Movie("Garden");
         Movie m2 = new Movie("Night");
@@ -33,8 +35,9 @@ class MovieServiceTest {
         assertEquals(m2, sorted.get(0));
         assertEquals(m1, sorted.get(1));
     }
+
     @Test
-    void testAverageWithoutRatings(){
+    void testAverageWithoutRatings() {
         MovieService<Integer> service = new MovieService<>();
         Movie movie = new Movie("Garden");
         assertThrows(IllegalArgumentException.class, () -> service.getAverageRating(movie));

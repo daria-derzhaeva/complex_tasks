@@ -8,7 +8,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class EntityManagerTest {
     @Test
-    void testAddAndGetAll(){
+    void testAddAndGetAll() {
         EntityManager<User> manager = new EntityManager<>();
         User user = new User("Bob", 21, true);
         manager.add(user);
@@ -16,16 +16,18 @@ public class EntityManagerTest {
         assertEquals(1, users.size());
         assertEquals("Bob", users.get(0).getName());
     }
+
     @Test
-    void testRemove(){
+    void testRemove() {
         EntityManager<User> manager = new EntityManager<>();
-        User user = new User ("Ivan", 26, true);
+        User user = new User("Ivan", 26, true);
         manager.add(user);
         assertTrue(manager.remove(user));
         assertFalse(manager.remove(user));
     }
+
     @Test
-    void testFilterByAge(){
+    void testFilterByAge() {
         EntityManager<User> manager = new EntityManager<>();
         manager.add(new User("Daniil", 21, true));
         manager.add(new User("Daria", 30, false));
@@ -35,8 +37,9 @@ public class EntityManagerTest {
         assertEquals("Daniil", users.get(0).getName());
         assertEquals("Kris", users.get(1).getName());
     }
+
     @Test
-    void testFilterByName(){
+    void testFilterByName() {
         EntityManager<User> manager = new EntityManager<>();
         manager.add(new User("Leo", 20, true));
         manager.add(new User("leo", 21, false));
@@ -44,8 +47,9 @@ public class EntityManagerTest {
         assertEquals(2, users.size());
         assertEquals("Leo", users.get(0).getName());
     }
+
     @Test
-    void testFilterByActivity(){
+    void testFilterByActivity() {
         EntityManager<User> manager = new EntityManager<>();
         manager.add(new User("Fox", 21, true));
         manager.add(new User("Dark", 20, false));
